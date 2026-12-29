@@ -2,7 +2,7 @@
 Theme Name:   TodoAcrílico
 Description:  Tema a medida para Todo Acrílico — inicio, nuestras soluciones (categorías e imágenes de la galería), cuidados del acrílico y contacto.
 Author:       TodoAcrilicoTheme
-Version:      2.3.6
+Version:      2.3.7
 Requires at least: 6.0
 Requires PHP: 7.2.24
 License:      GPL-2.0-or-later
@@ -510,6 +510,195 @@ body.admin-bar .ta-header {
 
 	.ta-nav-list li.is-open > .ta-nav-dropdown {
 		display: block;
+	}
+}
+
+/* ---- Menú móvil a ancho completo (estilo de referencia, <= 861px) ----
+   Al abrir, el menú ocupa todo el ancho (sale del padding lateral del
+   contenedor, 46.8px), con filas separadas y flecha a la derecha; el botón
+   "Reserva" queda a ancho completo. La hamburguesa pasa a X negra. */
+@media (max-width: 861px) {
+	.ta-header.is-nav-open .ta-nav-toggle {
+		background: var(--ta-ink);
+		border-color: var(--ta-ink);
+	}
+
+	.ta-header.is-nav-open .ta-nav-toggle-bar {
+		background: #fff;
+	}
+
+	.ta-header {
+		overflow-x: clip; /* El menú entra desde fuera de pantalla: no debe crear scroll horizontal. */
+	}
+
+	/* Abierto: el encabezado cubre toda la pantalla. La barra (logo y X) queda
+	   arriba y el menú ocupa el resto del alto, con scroll si no cabe. */
+	.ta-header.is-nav-open {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 8500;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-bottom: 0;
+	}
+
+	/* Barra (logo + X) en la primera fila; el menú ocupa la segunda, completa. */
+	.ta-header.is-nav-open .ta-header-inner {
+		width: 100%;
+		flex: 1 1 auto;
+		min-height: 0;
+		display: grid;
+		grid-template-columns: auto auto;
+		grid-template-rows: auto minmax(0, 1fr);
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.ta-header.is-nav-open .ta-nav {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		min-height: 0;
+		max-height: none;
+		height: 100%;
+		padding-bottom: 24px;
+	}
+
+	/* Entra de izquierda a derecha, ocupando el ancho completo. */
+	.ta-header.is-nav-open .ta-nav {
+		animation: ta-nav-slide-in 0.3s ease-out;
+	}
+
+	.ta-header.is-nav-open .ta-nav {
+		width: calc(100% + 141.6px);
+		margin: 16px 0 0 -70.8px;
+		max-height: calc(100vh - 100px);
+		border-top: 1px solid var(--ta-border);
+	}
+
+	.ta-nav-list {
+		gap: 0;
+	}
+
+	.ta-nav-list > li {
+		border-bottom: 1px solid var(--ta-border);
+	}
+
+	.ta-nav-list > li > a {
+		padding: 18px 24px;
+		border-radius: 0;
+		font-size: 15px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.ta-nav-list .ta-nav-has-caret > a {
+		padding-right: 64px;
+	}
+
+	.ta-nav-list > li:not(.ta-nav-has-caret):not(.ta-nav-cta) > a::after {
+		content: "\203A";
+		float: right;
+		color: var(--ta-accent);
+		font-size: 22px;
+		font-weight: 400;
+		line-height: 1;
+	}
+
+	/* La flecha ocupa la altura de la fila, no la del <li> con el submenú abierto. */
+	.ta-nav-list > li.ta-nav-has-caret > .ta-nav-caret-toggle {
+		height: 58px;
+		width: 64px;
+	}
+
+	.ta-nav-list > li.ta-nav-has-caret > .ta-nav-caret-toggle::after {
+		top: 29px;
+		margin-top: -4px;
+	}
+
+	.ta-nav-list > li.ta-nav-has-caret.is-open > .ta-nav-caret-toggle::after {
+		margin-top: 0;
+	}
+
+	.ta-nav-list li.ta-nav-cta {
+		border-bottom: 0;
+	}
+
+	.ta-nav-list li.ta-nav-cta > a {
+		display: block;
+		width: auto;
+		margin: 20px 24px 24px;
+		padding: 16px;
+		border-radius: 999px;
+		background: var(--ta-accent);
+		color: #fff;
+		font-size: 15px;
+		font-weight: 700;
+		letter-spacing: 0;
+		text-transform: none;
+		text-align: center;
+	}
+}
+
+/* Filas del menú móvil: blancas en reposo. El verde solo aparece mientras el
+   dedo presiona una fila (:active); no se queda fijo en Inicio ni en la última
+   fila tocada (el :hover pegado de los móviles). Cotizar conserva su color. */
+@media (max-width: 861px) {
+	.ta-nav-list > li:not(.ta-nav-cta) > a,
+	.ta-nav-list > li:not(.ta-nav-cta).current-menu-item > a {
+		background: #fff;
+		color: var(--ta-ink);
+	}
+
+	.ta-nav-list > li:not(.ta-nav-cta) > a:active {
+		background: var(--ta-accent);
+		color: #fff;
+	}
+
+	.ta-nav-list > li:not(.ta-nav-cta) > a:active::after {
+		color: #fff;
+	}
+
+	/* Con ratón (puntero fino), la fila se pinta de verde al pasar por encima. */
+	@media (hover: hover) {
+		.ta-nav-list > li:not(.ta-nav-cta) > a:hover {
+			background: var(--ta-accent);
+			color: #fff;
+		}
+
+		.ta-nav-list > li:not(.ta-nav-cta) > a:hover::after {
+			color: #fff;
+		}
+
+		.ta-nav-list > li:not(.ta-nav-cta) > a:hover ~ .ta-nav-caret-toggle::after {
+			border-color: #fff;
+		}
+	}
+
+	/* La flecha de Catálogo (botón caret, hermano del enlace) pasa a blanco cuando la fila está verde. */
+	.ta-nav-list > li:not(.ta-nav-cta) > a:active ~ .ta-nav-caret-toggle::after,
+	.ta-nav-list > li:not(.ta-nav-cta) > .ta-nav-caret-toggle:active::after {
+		border-color: #fff;
+	}
+}
+
+@keyframes ta-nav-slide-in {
+	from {
+		transform: translateX(-100%);
+	}
+
+	to {
+		transform: translateX(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ta-header.is-nav-open .ta-nav {
+		animation: none;
 	}
 }
 

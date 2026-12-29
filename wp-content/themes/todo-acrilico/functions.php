@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TA_VERSION', '2.3.6' );
+define( 'TA_VERSION', '2.3.7' );
 
 function ta_setup() {
 	add_theme_support( 'title-tag' );
